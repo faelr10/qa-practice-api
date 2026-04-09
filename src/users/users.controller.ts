@@ -35,7 +35,6 @@ import { MessageResponseDto, ErrorResponseDto } from '../common/dto/response.dto
 export class UsersController {
   constructor(private readonly usersService: UsersService) {}
 
-  // ⚠️ BUG PROPOSITAL #1: Retorna 200 em vez de 201 na criação
   @Post()
   @HttpCode(200)
   @ApiOperation({
@@ -72,7 +71,6 @@ export class UsersController {
     return this.usersService.findById(id);
   }
 
-  // ⚠️ BUG PROPOSITAL #2: PUT aceita body vazio sem erro
   @Put(':id')
   @UseGuards(AuthGuard)
   @ApiBearerAuth('bearer')
@@ -93,7 +91,6 @@ export class UsersController {
     return this.usersService.update(id, updateUserDto);
   }
 
-  // ⚠️ BUG PROPOSITAL #3: Mensagem de sucesso genérica no delete
   @Delete(':id')
   @UseGuards(AuthGuard)
   @ApiBearerAuth('bearer')
@@ -108,7 +105,6 @@ export class UsersController {
     return { message: 'Operação realizada' };
   }
 
-  // ⚠️ BUG PROPOSITAL #4: Delay artificial de 3s na resposta
   @Get(':id/slow')
   @UseGuards(AuthGuard)
   @ApiBearerAuth('bearer')
